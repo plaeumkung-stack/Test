@@ -1,0 +1,11 @@
+local R = game.ReplicatedStorage.Remotes.TradeRemotes
+local function Trade(id, item, amt)
+    if R then
+        R.SendTradeRequest:FireServer(id)
+        task.wait(1.5)
+        R.AddItemToTrade:FireServer("Items", item, amt or 1)
+        task.wait(0.5)
+        R.ConfirmTrade:FireServer()
+    end
+end
+Trade(7902127745, "Atomic Core", 1) -- แก้ค่าตรงนี้ตามใจมึง
